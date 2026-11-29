@@ -124,3 +124,11 @@ if (typeH1) {
     setTimeout(tick, 250);
   }
 }
+
+// Logo şeritleri: sayfa yüklendikten sonra yükle (ilk görüntüyü yavaşlatmasınlar)
+const loadLogos = () => document.querySelectorAll('img[data-src]').forEach((img) => {
+  img.src = img.dataset.src;
+  img.removeAttribute('data-src');
+});
+if (document.readyState === 'complete') setTimeout(loadLogos, 0);
+else window.addEventListener('load', () => setTimeout(loadLogos, 0));

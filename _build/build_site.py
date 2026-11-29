@@ -12,7 +12,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-V = "16"  # önbellek sürümü: CSS/JS/görsel değişince artırın
+V = "17"  # önbellek sürümü: CSS/JS/görsel değişince artırın
 TODAY = "2026-11-24"
 
 from pages_data import PAGES  # noqa: E402
@@ -151,10 +151,18 @@ def logo(stem_or_key, alt, size=1.0):
             f'loading="lazy" decoding="async">')
 
 
+BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+
+
 def marquee(items, label, speed=38, size=1.0):
     """Kayan logo şeridi. İkinci kopya yalnızca döngü için, ekran okuyuculardan gizli."""
-    one = "".join(f"<li>{logo(f, alt, size).replace(' loading=\"lazy\"', ' fetchpriority=\"low\"')}</li>" for alt, f in items)
-    two = "".join(f"<li>{logo(f, '', size).replace(' loading=\"lazy\"', ' fetchpriority=\"low\"')}</li>" for alt, f in items)
+    # Logolar sayfa yüklendikten sonra app.js ile yüklenir (data-src): ana görselle bant genişliği
+    # yarışmasınlar. Kayan şerit taşma alanında olduğu için loading="lazy" burada çalışmıyor.
+    def defer(html):
+        return (html.replace(' src="', ' src="' + BLANK + '" data-src="', 1)
+                    .replace(' loading="lazy"', ''))
+    one = "".join(f"<li>{defer(logo(f, alt, size))}</li>" for alt, f in items)
+    two = "".join(f"<li>{defer(logo(f, '', size))}</li>" for alt, f in items)
     dur = round(len(items) * 180 / speed)
     return (f'<div class="marquee" style="--dur:{dur}s">'
             f'<ul class="marquee-track" aria-label="{label}">{one}</ul>'
@@ -514,7 +522,7 @@ def home(lang):
   </section>
 
   <section class="photo-band">
-    <img src="/assets/hakkimizda2.webp?v={V}" srcset="/assets/hakkimizda2-480.webp?v={V} 480w, /assets/hakkimizda2.webp?v={V} 900w" sizes="100vw" width="900" height="1200" alt="" loading="lazy" decoding="async">
+    <img src="/assets/hakkimizda2.webp?v={V}" srcset="/assets/hakkimizda2-480.webp?v={V} 480w, /assets/hakkimizda2.webp?v={V} 900w" sizes="(max-width: 900px) 60vw, 100vw" width="900" height="1200" alt="" loading="lazy" decoding="async">
     <div class="wrap photo-band-inner">
       <p class="big">{h["band"]}</p>
       <ul class="figures">{figs}</ul>
