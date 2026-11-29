@@ -12,7 +12,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-V = "17"  # önbellek sürümü: CSS/JS/görsel değişince artırın
+V = "18"  # önbellek sürümü: CSS/JS/görsel değişince artırın
 TODAY = "2026-11-24"
 
 from pages_data import PAGES  # noqa: E402

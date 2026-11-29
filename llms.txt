@@ -33,6 +33,7 @@ Siemens, Schneider Electric, Entes Elektronik, Viko by Panasonic, Emas, Öznur K
 - Pano siparişleri: teklif → onay → imalat; süre panoya göre değişir.
 - Taahhüt işlerinde keşif ücretsizdir.
 - Ödeme: nakit, kredi kartı, havale/EFT.
+- Başlıca markalar: şalt malzemelerinde Siemens ve Schneider Electric; anahtar ve prizde Viko ve Schneider Electric; kabloda Nexans ve Öznur Kablo; rölede Finder; buton ve sviçlerde Emas; kontrol ürünlerinde Entes; aydınlatmada ACK.
 - Ürünlerde üretici garantisi geçerlidir.
 - Teklif: https://erencanelektrik.com/teklif-al/ formu, telefon veya WhatsApp üzerinden alınabilir.
 
