@@ -12,7 +12,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-V = "15"  # önbellek sürümü: CSS/JS/görsel değişince artırın
+V = "16"  # önbellek sürümü: CSS/JS/görsel değişince artırın
 TODAY = "2026-11-24"
 
 from pages_data import PAGES  # noqa: E402
@@ -34,12 +34,22 @@ MAP_EMBED = ("https://maps.google.com/maps?q=Erencan+Elektrik,+Birlik+Sanayi+Sit
 FORM_KEY = "0bd47888-8667-4523-94ac-44d884d8b230"
 TRADE = "Erencan Elektrik İnşaat Taahhüt San. ve Tic. Ltd. Şti."
 
+def _min_css(path):
+    css = open(path, encoding="utf-8").read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = re.sub(r":\s+", ":", css)
+    return css.replace(";}", "}").strip()
+
+
+CSS = _min_css(os.path.join(ROOT, "style.css"))  # style.css düzenlenir, sayfalara küçültülmüş hali gömülür
+
 LOGOS = json.load(open(os.path.join(HERE, "logos.json"), encoding="utf-8"))
 BY_STEM = {os.path.splitext(os.path.basename(v["file"]))[0]: v for v in LOGOS.values()}
 LISTS = json.load(open(os.path.join(HERE, "logo_lists.json"), encoding="utf-8"))
 
-FONT = ('<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/saira-latin-wdth-normal.woff2" crossorigin>\n'
-        '  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/saira-latin-ext-wdth-normal.woff2" crossorigin>\n'
+FONT = ('<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/saira-latin-tr.woff2" crossorigin>\n'
         '  <script>document.documentElement.classList.add("js")</script>')
 
 # ---------- sayfa eşleşmeleri (dil geçişi ve hreflang için) ----------
@@ -143,8 +153,8 @@ def logo(stem_or_key, alt, size=1.0):
 
 def marquee(items, label, speed=38, size=1.0):
     """Kayan logo şeridi. İkinci kopya yalnızca döngü için, ekran okuyuculardan gizli."""
-    one = "".join(f"<li>{logo(f, alt, size).replace(' loading=\"lazy\"', '')}</li>" for alt, f in items)
-    two = "".join(f"<li>{logo(f, '', size).replace(' loading=\"lazy\"', '')}</li>" for alt, f in items)
+    one = "".join(f"<li>{logo(f, alt, size).replace(' loading=\"lazy\"', ' fetchpriority=\"low\"')}</li>" for alt, f in items)
+    two = "".join(f"<li>{logo(f, '', size).replace(' loading=\"lazy\"', ' fetchpriority=\"low\"')}</li>" for alt, f in items)
     dur = round(len(items) * 180 / speed)
     return (f'<div class="marquee" style="--dur:{dur}s">'
             f'<ul class="marquee-track" aria-label="{label}">{one}</ul>'
@@ -162,7 +172,7 @@ def head(lang, title, desc, path, lds=(), noindex=False, preload_hero=False):
                 f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{tr_path}">') if alt and not noindex else ""
     loc, loc_alt = ("tr_TR", "en_US") if lang == "tr" else ("en_US", "tr_TR")
     pre = (f'\n  <link rel="preload" as="image" href="/assets/vitrin.webp?v={V}" fetchpriority="high" media="(min-width: 901px)">'
-           f'\n  <link rel="preload" as="image" href="/assets/vitrin-900.webp?v={V}" fetchpriority="high" media="(max-width: 900px)">') if preload_hero else ""
+           f'\n  <link rel="preload" as="image" href="/assets/vitrin-760.webp?v={V}" imagesrcset="/assets/vitrin-760.webp?v={V} 760w, /assets/vitrin-900.webp?v={V} 900w" imagesizes="100vw" fetchpriority="high" media="(max-width: 900px)">') if preload_hero else ""
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -182,7 +192,7 @@ def head(lang, title, desc, path, lds=(), noindex=False, preload_hero=False):
   <meta property="og:image" content="{SITE}/assets/hakkimizda1.jpg">
   <meta name="twitter:card" content="summary_large_image">
   {FONT}
-  <link rel="stylesheet" href="/style.css?v={V}">
+  <style>{CSS}</style>
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -340,10 +350,10 @@ def contact_block(lang, sid):
 # ---------- ana sayfa içerikleri ----------
 HOME = {
     "tr": {
-        "title": "Erencan Elektrik | Beylikdüzü Elektrik Malzemesi ve Pano",
-        "desc": "2004'ten beri Beylikdüzü'nde perakende ve toptan elektrik malzemesi, pano imalatı ve elektrik taahhüdü. Siemens, Schneider, Viko stokta; Türkiye'ye gönderim.",
+        "title": "Erencan Elektrik | Beylikdüzü Elektrik Malzemeleri ve Pano",
+        "desc": "Beylikdüzü'nde 2004'ten beri elektrik malzemeleri mağazası ve toptancısı. Şalt, kablo ve pano malzemesi stokta; pano imalatı, taahhüt, Türkiye'ye gönderim.",
         "kicker": "Birlik Sanayi Sitesi, Beylikdüzü",
-        "h1": "Beylikdüzü'nde elektrik malzemesi, pano ve taahhüt",
+        "h1": "Beylikdüzü'nde elektrik malzemeleri, pano ve taahhüt",
         "lead": "2004'ten beri şalt, kablo ve pano malzemesi satıyor; fabrika, ticari yapı ve konut projelerinin elektrik işlerini üstleniyoruz.",
         "services_h": "Hizmetlerimiz",
         "services": {
@@ -477,7 +487,7 @@ def home(lang):
 <main id="icerik">
   <section class="hero1">
     <picture class="hero1-photo">
-      <source media="(max-width: 900px)" srcset="/assets/vitrin-900.webp?v={V}">
+      <source media="(max-width: 900px)" srcset="/assets/vitrin-760.webp?v={V} 760w, /assets/vitrin-900.webp?v={V} 900w" sizes="100vw">
       <img src="/assets/vitrin.webp?v={V}" width="1536" height="1044" alt="{t["store_alt"]}" fetchpriority="high">
     </picture>
     <div class="wrap hero1-inner">
@@ -504,7 +514,7 @@ def home(lang):
   </section>
 
   <section class="photo-band">
-    <img src="/assets/hakkimizda2.webp?v={V}" width="900" height="1200" alt="" loading="lazy" decoding="async">
+    <img src="/assets/hakkimizda2.webp?v={V}" srcset="/assets/hakkimizda2-480.webp?v={V} 480w, /assets/hakkimizda2.webp?v={V} 900w" sizes="100vw" width="900" height="1200" alt="" loading="lazy" decoding="async">
     <div class="wrap photo-band-inner">
       <p class="big">{h["band"]}</p>
       <ul class="figures">{figs}</ul>
@@ -529,8 +539,8 @@ def home(lang):
   <section class="block about-block" id="{sid["about"]}">
     <div class="wrap about1">
       <div class="about1-photos">
-        <img src="/assets/hakkimizda3.webp?v={V}" width="900" height="1200" alt="{h["alt_cables"]}" loading="lazy" decoding="async">
-        <img src="/assets/hakkimizda1.webp?v={V}" width="900" height="1200" alt="{h["alt_front"]}" loading="lazy" decoding="async">
+        <img src="/assets/hakkimizda3.webp?v={V}" srcset="/assets/hakkimizda3-480.webp?v={V} 480w, /assets/hakkimizda3.webp?v={V} 900w" sizes="(max-width: 900px) 46vw, 290px" width="900" height="1200" alt="{h["alt_cables"]}" loading="lazy" decoding="async">
+        <img src="/assets/hakkimizda1.webp?v={V}" srcset="/assets/hakkimizda1-480.webp?v={V} 480w, /assets/hakkimizda1.webp?v={V} 900w" sizes="(max-width: 900px) 46vw, 290px" width="900" height="1200" alt="{h["alt_front"]}" loading="lazy" decoding="async">
       </div>
       <div class="about-text">
         <h2>{h["about_h"]}</h2>

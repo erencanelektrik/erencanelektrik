@@ -3,7 +3,7 @@ PAGES = [
   {
     "slug": "elektrik-taahhut",
     "nav": "Elektrik Taahhüdü",
-    "title": "Elektrik Taahhüt Hizmetleri Beylikdüzü | Erencan Elektrik",
+    "title": "Beylikdüzü Elektrik Taahhüt ve Tesisat İşleri | Erencan",
     "desc": "Beylikdüzü merkezli elektrik taahhüdü: fabrika, ticari yapı ve konutlarda alçak gerilim, bina içi tesisat ve dış saha uygulamaları. Keşif ücretsiz.",
     "h1": "Elektrik Taahhüt Hizmetleri",
     "lead": "Endüstriyel tesisler, ticari yapılar ve konut projelerinde elektrik altyapısını uçtan uca, standartlara uygun şekilde kuruyoruz. 2004'ten beri Beylikdüzü merkezli olarak İstanbul geneline ve İstanbul dışındaki projelere hizmet veriyoruz.",
@@ -21,6 +21,7 @@ PAGES = [
         "Mağaza, ofis ve ticari yapılar",
         "Konut projeleri",
       ]),
+      ("Hizmet bölgemiz", "text", "Beylikdüzü merkezli ekibimizle Gürpınar, Yakuplu, Kavaklı ve Adnan Kahveci başta olmak üzere Beylikdüzü'nün tüm mahallelerinde; Esenyurt, Avcılar, Büyükçekmece ve İstanbul'un diğer ilçelerinde elektrik taahhüt ve tesisat işleri yapıyoruz. Beylikdüzü'nde iş yeriniz ya da projeniz için elektrikçi arıyorsanız keşfe ücretsiz geliyoruz."),
       ("Süreç nasıl işliyor?", "steps", [
         ("Ücretsiz keşif", "Sahayı yerinde inceleyip ihtiyacı birlikte netleştiriyoruz."),
         ("Teklif", "İşin kapsamına ve malzeme listesine göre teklifimizi hazırlıyoruz."),
@@ -65,10 +66,10 @@ PAGES = [
   {
     "slug": "elektrik-malzemesi",
     "nav": "Elektrik Malzemesi",
-    "title": "Beylikdüzü Elektrik Malzemesi, Perakende ve Toptan | Erencan",
-    "desc": "Beylikdüzü'nde perakende ve toptan elektrik malzemesi: Siemens, Schneider, Legrand, Viko, Nexans. Firmalara cari hesap, Türkiye geneline gönderim.",
+    "title": "Beylikdüzü Elektrik Malzemeleri, Mağaza ve Toptan | Erencan",
+    "desc": "Beylikdüzü'nde elektrik malzemeleri: Siemens, Schneider, Legrand, Viko, Nexans stokta. Tek parça satış, firmalara toptan fiyat ve cari hesap, Türkiye'ye kargo.",
     "h1": "Elektrik Malzemeleri – Perakende ve Toptan Satış",
-    "lead": "Beylikdüzü Birlik Sanayi Sitesi'ndeki mağazamızda sektörün önde gelen markalarının şalt, kablo, bağlantı ve pano malzemelerini satıyoruz. Tek parça alışverişten büyük proje siparişlerine kadar hem perakende hem toptan satış yapıyor, Türkiye'nin her yerine gönderiyoruz.",
+    "lead": "Beylikdüzü Birlik Sanayi Sitesi'ndeki elektrik malzemeleri mağazamızda sektörün önde gelen markalarının şalt, kablo, bağlantı ve pano malzemelerini satıyoruz. Bir elektrik dükkanı gibi tek parça satıyor, elektrik toptancısı olarak da firmalara ve ustalara toptan fiyatla büyük proje siparişlerini karşılıyoruz. Türkiye'nin her yerine gönderiyoruz.",
     "service_type": "Elektrik malzemesi satışı",
     "blocks": [
       ("Ürün grupları", "list", [
@@ -95,6 +96,7 @@ PAGES = [
       ]),
     ],
     "faq": [
+      ("Beylikdüzü'nde elektrik malzemesi satan yer neresi?", "Mağazamız Beylikdüzü OSB Mah., Birlik Sanayi Sitesi 2. Cad. No:1/1 D:4 adresinde. Pazartesi–Cumartesi 08:00–19:00 arası açığız; gelmeden önce aradığınız ürünün stokta olup olmadığını 0532 586 18 60 numarasından sorabilirsiniz."),
       ("Tek parça (perakende) malzeme alabilir miyim?", "Evet. Hem perakende hem toptan satış yapıyoruz."),
       ("Toptan alan firmalara özel fiyat veya cari hesap imkânı var mı?", "Evet. Düzenli ve toptan alım yapan firmalara özel fiyat ve cari hesap imkânı sunuyoruz."),
       ("Kargo ile gönderim yapıyor musunuz?", "Evet, Türkiye'nin her yerine malzeme gönderimi yapıyoruz."),
