@@ -27,6 +27,8 @@ MAIL = "erencanelektrik@gmail.com"
 ADDR_LINE1 = "Beylikdüzü OSB Mah., Birlik Sanayi Sitesi"
 ADDR_LINE2 = "2. Cad. No:1/1 D:4, 34524 Beylikdüzü / İstanbul"
 MAPS = "https://maps.app.goo.gl/eDhi7KrXCUre3yDB6"
+# Apple Haritalar: işletme adıyla arama (Apple kaydı onaylanınca auid'li yer bağlantısıyla değiştirilebilir)
+APPLE_MAPS = "https://maps.apple.com/?q=Erencan%20Elektrik%20Beylikd%C3%BCz%C3%BC"
 REVIEW = "https://g.page/r/CSnbCvFlFnZ-EBM/review"
 MAP_EMBED = ("https://maps.google.com/maps?q=Erencan+Elektrik,+Birlik+Sanayi+Sitesi,"
              "+Beylikd%C3%BCz%C3%BC,+%C4%B0stanbul&z=16&output=embed")
@@ -90,7 +92,7 @@ T = {
         "faq_note": 'Aradığınızı bulamadıysanız <a href="/teklif-al/">teklif formundan</a> yazın ya da <a href="tel:{TEL}">arayın</a>.',
         "c_addr": "Adres", "c_tel": "Telefon ve WhatsApp", "c_mail": "E-posta", "c_hours": "Çalışma saatleri",
         "c_area": "Hizmet bölgesi", "c_area_v": "Beylikdüzü merkezli, İstanbul geneli. Malzeme gönderimi Türkiye geneline.",
-        "c_map": "Google Haritalar'da aç", "c_h": "İletişim", "map_title": "Erencan Elektrik konumu",
+        "c_map": "Google Haritalar'da aç", "c_amap": "Apple Haritalar'da aç", "c_h": "İletişim", "map_title": "Erencan Elektrik konumu",
         "review": 'Bizimle çalıştıysanız <a href="{REVIEW}" rel="noopener">Google\'da değerlendirmenizi</a> bekleriz.',
         "store_alt": "Erencan Elektrik'in Birlik Sanayi Sitesi'ndeki mağazası",
     },
@@ -113,7 +115,7 @@ T = {
         "faq_note": 'Can\'t find what you need? Use the <a href="/en/quote/">quote form</a> or <a href="tel:{TEL}">call us</a>.',
         "c_addr": "Address", "c_tel": "Phone and WhatsApp", "c_mail": "Email", "c_hours": "Opening hours",
         "c_area": "Service area", "c_area_v": "Based in Beylikdüzü, serving all of Istanbul. Materials shipped across Türkiye.",
-        "c_map": "Open in Google Maps", "c_h": "Contact", "map_title": "Erencan Elektrik location",
+        "c_map": "Open in Google Maps", "c_amap": "Open in Apple Maps", "c_h": "Contact", "map_title": "Erencan Elektrik location",
         "review": 'If you have worked with us, we would appreciate a <a href="{REVIEW}" rel="noopener">review on Google</a>.',
         "store_alt": "Erencan Elektrik's shop in Birlik Sanayi Sitesi, Beylikdüzü",
     },
@@ -341,7 +343,7 @@ def contact_block(lang, sid):
       <div>
         <h2>{t["c_h"]}</h2>
         <dl class="contact-list">
-          <div><dt>{t["c_addr"]}</dt><dd><address>{ADDR_LINE1}<br>{ADDR_LINE2}</address><a href="{MAPS}" rel="noopener">{t["c_map"]}</a></dd></div>
+          <div><dt>{t["c_addr"]}</dt><dd><address>{ADDR_LINE1}<br>{ADDR_LINE2}</address><span class="map-links"><a href="{MAPS}" rel="noopener">{t["c_map"]}</a><a href="{APPLE_MAPS}" rel="noopener">{t["c_amap"]}</a></span></dd></div>
           <div><dt>{t["c_tel"]}</dt><dd><a href="tel:{TEL}">{TEL_TXT if lang == "tr" else TEL_INTL}</a></dd></div>
           <div><dt>{t["c_mail"]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
           <div><dt>{t["c_hours"]}</dt><dd>{t["hours"]}</dd></div>

@@ -139,6 +139,7 @@ p{margin:0 0 1em}
 .contact-list{margin:0}
 .contact-list div{padding:14px 0;border-bottom:1px solid var(--line)}
 .contact-list div:first-child{border-top:2px solid var(--ink)}
+.map-links{display:flex;flex-wrap:wrap;gap:4px 20px}
 .contact-list dt{font-size:14px;color:var(--ink-2)}
 .contact-list dd{margin:2px 0 0;font-weight:500}
 .contact-list address{font-style:normal}
