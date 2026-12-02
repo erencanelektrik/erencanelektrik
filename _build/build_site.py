@@ -961,7 +961,7 @@ def bilgi_index():
             "inLanguage": "tr", "publisher": {"@id": f"{SITE}/#isletme"},
             "hasPart": [{"@type": "Article", "headline": y["title"], "url": f"{SITE}/bilgi/{y['slug']}/"} for y in YAZILAR]}]
     main = f'''      <h1>Bilgi köşesi</h1>
-      <p class="lead">Kaçak akım rölesi, kompanzasyon, LED dönüşümü ve şarj istasyonu gibi konularda sahada en çok sorulan soruların kısa ve net cevapları.</p>
+      <p class="lead">Kaçak akım rölesi, kompanzasyon, LED dönüşümü, şarj istasyonu ve AC-DC farkı gibi konularda sahada en çok sorulan soruların kısa ve net cevapları.</p>
     </div>
   </section>
   <div class="wrap">

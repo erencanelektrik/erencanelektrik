@@ -161,4 +161,48 @@ YAZILAR = [
     "service": "elektrik-taahhut",
     "cta": "Şarj istasyonu keşfi, kurulumu ya da Tip A / Tip B kaçak akım rölesi için bize ulaşın.",
   },
+  {
+    "slug": "50-hz-alternatif-akim-dogru-akim",
+    "title": "50 Hz Ne Demek? Alternatif Akım ile Doğru Akım Farkı",
+    "nav": "50 Hz ne demek? AC ve DC farkı",
+    "desc": "Prizdeki elektrik neden saniyede 100 kez yön değiştirir? 230 V 50 Hz şebeke, Edison ile Tesla'nın akım savaşları ve doğru akımın bugün kullanıldığı yerler.",
+    "date": "2026-12-02",
+    "img": "akim-savaslari",
+    "img_alt": "Prizdeki elektrik saniyede 100 kez yön değiştirir: 50 Hz",
+    "lead": "Türkiye'de prizlerdeki elektrik 230 V ve 50 Hz'dir. 50 Hz, akımın her saniye 50 tam dalga yaptığı, yani saniyede 100 kez yön değiştirdiği anlamına gelir. Bu yüzden şebeke elektriğine alternatif akım (AC) denir.",
+    "body": """
+<h2>50 Hz ve 230 V ne anlama gelir?</h2>
+<p>Alternatif akımda gerilim sürekli artı ile eksi arasında salınır. Bir tam dalgada akım bir yöne akar, sonra ters yöne döner; 50 Hz'de bu dalga saniyede 50 kez tekrarlanır ve akım saniyede 100 kez yön değiştirir.</p>
+<p>230 V ise bu salınan gerilimin etkin (RMS) değeridir: aynı ısıyı üreten doğru akım gerilimine eşdeğerdir. Dalganın tepe noktası yaklaşık 325 V'a çıkar (230 × √2). Avrupa'nın büyük bölümü de 50 Hz kullanır; ABD gibi bazı ülkeler 60 Hz kullanır. Bu yüzden yurt dışından gelen bazı motorlu cihazlarda etiketteki frekansa bakmak gerekir.</p>
+
+<h2>1880'ler: akım savaşları</h2>
+<div class="table-wrap">
+<table class="data">
+  <thead><tr><th></th><th>Edison</th><th>Tesla ve Westinghouse</th></tr></thead>
+  <tbody>
+    <tr><td>Akım türü</td><td>Doğru akım (DC)</td><td>Alternatif akım (AC)</td></tr>
+    <tr><td>Güçlü yanı</td><td>Basit, dönemin lamba ve motorlarına uygun</td><td>Trafo ile gerilim kolayca yükseltilip düşürülebilir</td></tr>
+    <tr><td>Zayıf yanı</td><td>Uzak mesafeye taşımak zor, kayıplar yüksek</td><td>Dönemin teknolojisiyle ölçüm ve motor tasarımı daha karmaşık</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Kazanan alternatif akım oldu. Sebebi trafo: elektrik santralden yüksek gerilimle, düşük akımla taşınır, böylece hatlardaki ısı kaybı azalır; kullanıldığı yerde trafo ile tekrar 230 V'a düşürülür. Bugün dünyadaki şebekelerin neredeyse tamamı alternatif akımla çalışır.</p>
+
+<h2>Doğru akım bitti mi? Hayır</h2>
+<ul class="ticks">
+  <li><strong>Telefon ve bilgisayar:</strong> Şarj adaptörü prizdeki AC'yi cihazın kullandığı DC'ye çevirir.</li>
+  <li><strong>Güneş paneli ve batarya:</strong> Panel doğru akım üretir, batarya doğru akım depolar. Evde ya da şebekede kullanmak için inverter bunu AC'ye çevirir.</li>
+  <li><strong>Elektrikli araçlar:</strong> Batarya doğru akımla şarj olur. Evdeki AC şarjda çevirme işini araç yapar, hızlı şarj istasyonları ise doğrudan DC verir.</li>
+  <li><strong>Pano ve otomasyon:</strong> PLC, röle bobinleri ve sensörler çoğunlukla 24 V DC ile beslenir.</li>
+</ul>
+<p>Doğru akımın bu kadar yaygınlaşması tesisat tarafında da yeni ihtiyaçlar doğurdu. Örneğin şarj istasyonlarında DC kaçakları algılayabilen kaçak akım rölesi gerekir; bunu <a href="/bilgi/sarj-istasyonu-kacak-akim-rolesi/">şarj istasyonu rehberimizde</a> anlattık.</p>
+""",
+    "faq": [
+      ("50 Hz ne demek?", "Akımın her saniye 50 tam dalga yaptığı, yani saniyede 100 kez yön değiştirdiği anlamına gelir. Türkiye'de şebeke 230 V, 50 Hz'dir."),
+      ("Alternatif akım ile doğru akım arasındaki fark nedir?", "Doğru akım (DC) hep aynı yönde akar; alternatif akım (AC) sürekli yön değiştirir. Şebeke AC'dir, pil, batarya ve güneş panelleri ise DC ile çalışır."),
+      ("Şebekede neden alternatif akım kullanılır?", "Alternatif akımın gerilimi trafo ile kolayca yükseltilip düşürülebilir. Elektrik yüksek gerilimle taşındığında hatlardaki kayıp azalır, kullanılacağı yerde 230 V'a düşürülür."),
+    ],
+    "service": "proje-muhendislik",
+    "cta": "Elektrik tesisatı ve proje işleriniz için bize ulaşın.",
+  },
 ]
