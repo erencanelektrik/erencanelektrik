@@ -408,3 +408,30 @@ a:hover .more::after{width:28px}
 @keyframes imlec{50%{opacity:0}}
 @keyframes sil{to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.js .type-h1{visibility:visible;animation:none}}
+
+/* Bilgi köşesi */
+.article .page-head h1{max-width:22ch}
+.meta{margin:10px 0 0;color:var(--ink-2);font-size:15px}
+.article-body{padding:8px 0 56px}
+.article-body h2{font-size:clamp(24px,2.6vw,30px);margin:40px 0 12px}
+.article-body p,.article-body li{max-width:68ch}
+.article-body p{color:var(--ink-2)}
+.article-body .steps,.article-body .ticks{margin:16px 0}
+.article-body .ticks{grid-template-columns:1fr}
+.article-fig{margin:8px 0 8px;max-width:420px}
+.article-fig img{width:100%;height:auto;border-radius:var(--radius)}
+.table-wrap{overflow-x:auto;margin:16px 0}
+table.data{border-collapse:collapse;width:100%;max-width:680px;font-size:16px}
+table.data th,table.data td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.data thead th{border-bottom:2px solid var(--ink);font-weight:700}
+.article-faq{margin-top:48px}
+.article-svc{margin-top:32px;font-weight:600}
+.post-cards{list-style:none;margin:0;padding:32px 0 72px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.post-cards a{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none;background:var(--steel);border-radius:var(--radius);overflow:hidden}
+.post-cards img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.post-cards h2{font-size:21px;margin:16px 18px 8px}
+.post-cards p{color:var(--ink-2);margin:0 18px 20px;font-size:15.5px}
+.post-cards a:hover h2{color:var(--navy)}
+.bilgi-links{margin-bottom:8px}
+@media (max-width:1060px){.post-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.post-cards{grid-template-columns:1fr}.article-fig{max-width:none}}

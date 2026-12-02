@@ -17,6 +17,7 @@ TODAY = "2026-11-24"
 
 from pages_data import PAGES  # noqa: E402
 from pages_data_en import PAGES_EN  # noqa: E402
+from bilgi_data import YAZILAR  # noqa: E402
 
 SITE = "https://erencanelektrik.com"
 TEL = "+905325861860"
@@ -172,7 +173,7 @@ def marquee(items, label, speed=38, size=1.0):
 
 
 # ---------- ortak <head> ----------
-def head(lang, title, desc, path, lds=(), noindex=False, preload_hero=False):
+def head(lang, title, desc, path, lds=(), noindex=False, preload_hero=False, og_img=None, og_type="website"):
     url = f"{SITE}{path}"
     alt = alt_of(path)
     robots = '\n  <meta name="robots" content="noindex">' if noindex else ""
@@ -192,14 +193,14 @@ def head(lang, title, desc, path, lds=(), noindex=False, preload_hero=False):
   <meta name="description" content="{esc(desc)}">{robots}
   <link rel="canonical" href="{url}">{hreflang}
   <meta name="theme-color" content="#093b6f">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">
   <meta property="og:locale" content="{loc}">
   <meta property="og:locale:alternate" content="{loc_alt}">
   <meta property="og:site_name" content="Erencan Elektrik">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/assets/hakkimizda1.jpg">
+  <meta property="og:image" content="{og_img or SITE + '/assets/hakkimizda1.jpg'}">
   <meta name="twitter:card" content="summary_large_image">
   {FONT}
   <style>{CSS}</style>
@@ -277,7 +278,7 @@ def footer(lang):
     <div>
       <p class="foot-h">{t["f_hours"]}</p>
       <p>{t["hours"]}</p>
-      <p><a href="https://instagram.com/erencanelektrik" rel="noopener">Instagram</a><br><a href="{REVIEW}" rel="noopener">{t["f_review"]}</a><br><a href="{t["privacy"]}">{t["f_privacy"]}</a></p>
+      <p><a href="https://instagram.com/erencanelektrik" rel="noopener">Instagram</a><br><a href="{REVIEW}" rel="noopener">{t["f_review"]}</a><br><a href="{t["privacy"]}">{t["f_privacy"]}</a>{'<br><a href="/bilgi/">Bilgi köşesi</a>' if lang == "tr" else ''}</p>
     </div>
   </div>
   <p class="wrap copy">© 2026 Erencan Elektrik</p>
@@ -561,7 +562,7 @@ def home(lang):
 
 {cta(lang, h["cta_h"], h["cta_p"])}
 
-  <section class="block" id="{sid["faq"]}">
+{bilgi_home_section() if lang == "tr" else ""}  <section class="block" id="{sid["faq"]}">
     <div class="wrap faq-grid">
       <div class="faq-head">
         <h2>{t["faq_h"]}</h2>
@@ -883,13 +884,116 @@ def kvkk_page(lang):
     return simple_page(lang, title, desc, path, main, crumb=crumb)
 
 
+# ---------- bilgi köşesi (yalnızca Türkçe) ----------
+SERVICE_NAME = {p["slug"]: p["nav"] for p in PAGES}
+ORG_REF = {"@id": f"{SITE}/#isletme", "@type": "Organization", "name": "Erencan Elektrik", "url": f"{SITE}/",
+           "logo": f"{SITE}/assets/android-chrome-512x512.png"}
+
+
+def bilgi_page(y):
+    path = f"/bilgi/{y['slug']}/"
+    url = f"{SITE}{path}"
+    img = f"{SITE}/assets/bilgi/{y['img']}.jpg"
+    others = "".join(f'<li><a href="/bilgi/{o["slug"]}/">{o["nav"]}</a></li>' for o in YAZILAR if o is not y)
+    lds = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": y["title"], "description": y["desc"],
+         "image": img, "datePublished": y["date"], "dateModified": y["date"], "inLanguage": "tr",
+         "mainEntityOfPage": url, "author": ORG_REF, "publisher": ORG_REF},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Bilgi köşesi", "item": f"{SITE}/bilgi/"},
+            {"@type": "ListItem", "position": 3, "name": y["nav"], "item": url}]},
+        faq_ld(y["faq"]),
+    ]
+    svc = y["service"]
+    tarih = "{2}.{1}.{0}".format(*y["date"].split("-"))
+    return head("tr", f"{y['title']} | Erencan Elektrik" if len(y["title"]) <= 42 else y["title"], y["desc"], path,
+                lds, og_img=img, og_type="article") + f'''<body>
+{header("tr", path)}
+<main id="icerik">
+  <article class="article">
+    <header class="page-head">
+      <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Sayfa konumu"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span><a href="/bilgi/">Bilgi köşesi</a></nav>
+        <h1>{y["title"]}</h1>
+        <p class="meta">Erencan Elektrik, <time datetime="{y["date"]}">{tarih}</time></p>
+        <p class="lead">{y["lead"]}</p>
+      </div>
+    </header>
+    <div class="wrap narrow article-body">
+      <figure class="article-fig">
+        <img src="/assets/bilgi/{y["img"]}.webp?v={V}" width="720" height="900" alt="{esc(y["img_alt"])}" loading="lazy" decoding="async">
+      </figure>
+{y["body"]}
+      <section class="article-faq">
+        <h2>Sık sorulanlar</h2>
+        <div class="faq">
+{faq(y["faq"])}
+        </div>
+      </section>
+      <p class="article-svc">İlgili hizmet: <a href="/{svc}/">{SERVICE_NAME[svc]}</a></p>
+    </div>
+  </article>
+
+{cta("tr", "Sorunuz mu var?", y["cta"], svc)}
+
+  <nav class="wrap others" aria-label="Diğer yazılar">
+    <h2>Diğer yazılar</h2>
+    <ul class="other-links">{others}</ul>
+  </nav>
+</main>
+{footer("tr")}
+</body>
+</html>
+'''
+
+
+def bilgi_index():
+    path = "/bilgi/"
+    cards = "\n".join(f'''        <li>
+          <a href="/bilgi/{y["slug"]}/">
+            <img src="/assets/bilgi/{y["img"]}.webp?v={V}" width="720" height="900" alt="" loading="lazy" decoding="async">
+            <h2>{y["title"]}</h2>
+            <p>{y["desc"]}</p>
+          </a>
+        </li>''' for y in YAZILAR)
+    lds = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Bilgi köşesi", "url": f"{SITE}{path}",
+            "inLanguage": "tr", "publisher": {"@id": f"{SITE}/#isletme"},
+            "hasPart": [{"@type": "Article", "headline": y["title"], "url": f"{SITE}/bilgi/{y['slug']}/"} for y in YAZILAR]}]
+    main = f'''      <h1>Bilgi köşesi</h1>
+      <p class="lead">Kaçak akım rölesi, kompanzasyon, LED dönüşümü ve şarj istasyonu gibi konularda sahada en çok sorulan soruların kısa ve net cevapları.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <ul class="post-cards">
+{cards}
+    </ul>
+  </div>'''
+    return simple_page("tr", "Bilgi Köşesi: Elektrik Tesisatı ve Malzemeleri | Erencan",
+                       "Kaçak akım rölesi testi, reaktif enerji bedeli ve kompanzasyon, LED dönüşümüyle tasarruf, şarj istasyonu koruması: Erencan Elektrik'ten kısa rehberler.",
+                       path, main, crumb="Bilgi köşesi", lds=lds)
+
+
+def bilgi_home_section():
+    items = "".join(f'<li><a href="/bilgi/{y["slug"]}/">{y["nav"]}</a></li>' for y in YAZILAR)
+    return f'''  <section class="block" id="bilgi">
+    <div class="wrap">
+      <h2>Bilgi köşesi</h2>
+      <ul class="other-links bilgi-links">{items}</ul>
+      <p class="section-note"><a href="/bilgi/">Tüm yazılar</a></p>
+    </div>
+  </section>
+
+'''
+
+
 # ---------- site haritası ----------
 def sitemap(paths):
     rows = []
     for p in paths:
         alt = alt_of(p)
         tr_p, en_p = (p, alt) if lang_of(p) == "tr" else (alt, p)
-        links = (f'\n    <xhtml:link rel="alternate" hreflang="tr" href="{SITE}{tr_p}"/>'
+        links = "" if not alt else (f'\n    <xhtml:link rel="alternate" hreflang="tr" href="{SITE}{tr_p}"/>'
                  f'\n    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{en_p}"/>'
                  f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{tr_p}"/>')
         rows.append(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>{links}\n  </url>")
@@ -914,6 +1018,9 @@ if __name__ == "__main__":
         out[Q[lang]["path"]] = teklif_page(lang)
         out[Q[lang]["thanks"]] = tesekkur_page(lang)
         out[T[lang]["privacy"]] = kvkk_page(lang)
+    out["/bilgi/"] = bilgi_index()
+    for y in YAZILAR:
+        out[f"/bilgi/{y['slug']}/"] = bilgi_page(y)
     for path, html in out.items():
         write(path, html)
     indexable = [p for p in out if "tesekkurler" not in p and "thank-you" not in p]
