@@ -178,7 +178,7 @@ YAZILAR = [
 <h2>1880'ler: akım savaşları</h2>
 <div class="table-wrap">
 <table class="data">
-  <thead><tr><th></th><th>Edison</th><th>Tesla ve Westinghouse</th></tr></thead>
+  <thead><tr><th>Konu</th><th>Edison</th><th>Tesla ve Westinghouse</th></tr></thead>
   <tbody>
     <tr><td>Akım türü</td><td>Doğru akım (DC)</td><td>Alternatif akım (AC)</td></tr>
     <tr><td>Güçlü yanı</td><td>Basit, dönemin lamba ve motorlarına uygun</td><td>Trafo ile gerilim kolayca yükseltilip düşürülebilir</td></tr>

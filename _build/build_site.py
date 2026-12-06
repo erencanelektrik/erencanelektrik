@@ -12,7 +12,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-V = "18"  # önbellek sürümü: CSS/JS/görsel değişince artırın
+V = "19"  # önbellek sürümü: CSS/JS/görsel değişince artırın
 TODAY = "2026-11-24"
 
 from pages_data import PAGES  # noqa: E402
@@ -240,7 +240,7 @@ def header(lang, path):
     return f'''<a class="skip" href="#icerik">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="{t["home"]}" aria-label="{t["home_label"]}">
+    <a class="brand" href="{t["home"]}">
       <img src="/assets/logo.webp?v={V}" alt="" width="60" height="60">
       <span class="brand-name"><span>Erencan</span><span>Elektrik</span></span>
     </a>
@@ -922,7 +922,7 @@ def bilgi_page(y):
     </header>
     <div class="wrap narrow article-body">
       <figure class="article-fig">
-        <img src="/assets/bilgi/{y["img"]}.webp?v={V}" width="720" height="900" alt="{esc(y["img_alt"])}" loading="lazy" decoding="async">
+        <img src="/assets/bilgi/{y["img"]}.webp?v={V}" srcset="/assets/bilgi/{y["img"]}-360.webp?v={V} 360w, /assets/bilgi/{y["img"]}.webp?v={V} 720w" sizes="(max-width: 760px) calc(100vw - 32px), 720px" width="720" height="900" alt="{esc(y["img_alt"])}" fetchpriority="high" decoding="async">
       </figure>
 {y["body"]}
       <section class="article-faq">
@@ -952,11 +952,11 @@ def bilgi_index():
     path = "/bilgi/"
     cards = "\n".join(f'''        <li>
           <a href="/bilgi/{y["slug"]}/">
-            <img src="/assets/bilgi/{y["img"]}.webp?v={V}" width="720" height="900" alt="" loading="lazy" decoding="async">
+            <img src="/assets/bilgi/{y["img"]}.webp?v={V}" srcset="/assets/bilgi/{y["img"]}-360.webp?v={V} 360w, /assets/bilgi/{y["img"]}.webp?v={V} 720w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1060px) 45vw, 290px" width="720" height="900" alt="" {'fetchpriority="high"' if i == 0 else 'loading="lazy"'} decoding="async">
             <h2>{y["title"]}</h2>
             <p>{y["desc"]}</p>
           </a>
-        </li>''' for y in YAZILAR)
+        </li>''' for i, y in enumerate(YAZILAR))
     lds = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Bilgi köşesi", "url": f"{SITE}{path}",
             "inLanguage": "tr", "publisher": {"@id": f"{SITE}/#isletme"},
             "hasPart": [{"@type": "Article", "headline": y["title"], "url": f"{SITE}/bilgi/{y['slug']}/"} for y in YAZILAR]}]
