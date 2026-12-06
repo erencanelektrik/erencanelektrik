@@ -67,9 +67,9 @@ PAGES = [
     "slug": "elektrik-malzemesi",
     "nav": "Elektrik Malzemesi",
     "title": "Beylikdüzü Elektrik Malzemeleri, Mağaza ve Toptan | Erencan",
-    "desc": "Beylikdüzü'nde elektrik malzemeleri: Siemens, Schneider, Viko, Nexans, Entes stokta. Tek parça satış, firmalara toptan fiyat ve cari hesap, Türkiye'ye kargo.",
+    "desc": "Beylikdüzü'nde elektrik malzemeleri: Siemens, Schneider, Viko, Nexans, Entes stokta. Perakende ve toptan satış, kurumsal cari hesap, Türkiye geneline gönderim.",
     "h1": "Elektrik Malzemeleri – Perakende ve Toptan Satış",
-    "lead": "Beylikdüzü Birlik Sanayi Sitesi'ndeki elektrik malzemeleri mağazamızda sektörün önde gelen markalarının şalt, kablo, bağlantı ve pano malzemelerini satıyoruz. Bir elektrik dükkanı gibi tek parça satıyor, elektrik toptancısı olarak da firmalara ve ustalara toptan fiyatla büyük proje siparişlerini karşılıyoruz. Türkiye'nin her yerine gönderiyoruz.",
+    "lead": "Beylikdüzü Birlik Sanayi Sitesi'ndeki elektrik malzemeleri mağazamızda sektörün önde gelen markalarının şalt, kablo, bağlantı ve pano malzemelerini sunuyoruz. Perakende müşterilerimize mağazamızdan hizmet verirken, elektrik toptancısı olarak firmalara ve ustalara toptan fiyatlarla proje siparişlerini karşılıyoruz. Türkiye'nin her yerine gönderim yapıyoruz.",
     "service_type": "Elektrik malzemesi satışı",
     "blocks": [
       ("Ürün grupları", "list", [

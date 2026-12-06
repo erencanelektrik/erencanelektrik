@@ -71,7 +71,7 @@ PAGES_EN = [
     "title": "Electrical Supplies Shop in Beylikdüzü, Istanbul | Erencan",
     "desc": "Retail and wholesale electrical supplies in Beylikdüzü, Istanbul: Siemens, Schneider, Viko, Nexans, Entes. Trade accounts and shipping across Türkiye.",
     "h1": "Electrical Supplies – Retail and Wholesale",
-    "lead": "Our shop in Birlik Sanayi Sitesi, Beylikdüzü, stocks switchgear, cables, wiring accessories and panel components from leading brands. We sell single items and large project orders alike, and ship anywhere in Türkiye.",
+    "lead": "Our shop in Birlik Sanayi Sitesi, Beylikdüzü, stocks switchgear, cables, wiring accessories and panel components from leading brands. We serve retail customers and supply wholesale project orders, and ship anywhere in Türkiye.",
     "service_type": "Electrical supplies",
     "blocks": [
       ("Product groups", "list", [

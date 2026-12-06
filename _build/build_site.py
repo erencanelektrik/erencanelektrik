@@ -12,7 +12,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-V = "20"  # önbellek sürümü: CSS/JS/görsel değişince artırın
+V = "21"  # önbellek sürümü: CSS/JS/görsel değişince artırın
 TODAY = "2026-11-24"
 
 from pages_data import PAGES  # noqa: E402
@@ -368,10 +368,10 @@ HOME = {
         "lead": "2004'ten beri şalt, kablo ve pano malzemesi satıyor; fabrika, ticari yapı ve konut projelerinin elektrik işlerini üstleniyoruz.",
         "services_h": "Hizmetlerimiz",
         "services": {
-            "elektrik-malzemesi": ("Elektrik malzemesi satışı", "Şalt, kablo, bağlantı ve pano malzemeleri stokta. Tek parça da satıyoruz, firmalara toptan fiyat ve cari hesap açıyoruz."),
-            "pano-tasarim-montaj": ("Pano tasarımı ve montajı", "IEC standartlarında endüstriyel ve bina tipi panolar. Teklifi onayladığınızda imalata başlıyoruz."),
-            "elektrik-taahhut": ("Elektrik taahhüdü", "Fabrika, ticari yapı ve konut projelerinde alçak gerilim, bina içi tesisat ve dış saha uygulamaları. Keşif ücretsiz."),
-            "proje-muhendislik": ("Proje ve mühendislik", "Yük hesapları, projelendirme ve teknik şartname uyumu. Projeyi hazırlayan ekip sahada da uyguluyor."),
+            "elektrik-malzemesi": ("Elektrik malzemesi satışı", "Şalt, kablo, aydınlatma ve pano malzemelerinde geniş stok. Perakende ve toptan satış; kurumsal müşterilere özel fiyatlandırma ve cari hesap."),
+            "pano-tasarim-montaj": ("Pano tasarımı ve montajı", "IEC standartlarına uygun endüstriyel ve bina tipi dağıtım panolarının tasarımı, imalatı ve sahada montajı."),
+            "elektrik-taahhut": ("Elektrik taahhüdü", "Endüstriyel tesis, ticari yapı ve konut projelerinde alçak gerilim, iç tesisat ve dış saha uygulamaları. Keşif hizmeti ücretsizdir."),
+            "proje-muhendislik": ("Proje ve mühendislik", "Yük hesapları, elektrik projelendirme ve teknik şartnameye uygunluk. Projeyi hazırlayan ekip uygulamayı da yürütür."),
         },
         "band": "Şalt, kablo ve pano malzemesi raflarımızda. Tek sigortadan proje siparişine kadar.",
         "figures": [("2004", "yılından beri Beylikdüzü'nde"), ("30+", "markanın ürünleri stokta"), ("Türkiye", "geneline malzeme gönderimi")],
@@ -381,6 +381,7 @@ HOME = {
         "about": ["Erencan Elektrik 2004 yılında Beylikdüzü'nde kuruldu. Endüstriyel elektrik sistemleri ve projelendirme alanında çalışan kadromuzla Türkiye'nin birçok bölgesinde bireysel ve kurumsal müşterilere hizmet verdik.",
                   "Alçak gerilim sistemleri, pano kurulumu, bina içi tesisat ve dış saha uygulamalarını standartlara uygun malzemeyle yapıyoruz. Malzemeyi kendi stoğumuzdan sağladığımız için projeyi baştan sona tek elden yürütebiliyoruz."],
         "alt_cables": "Stoktaki kablo makaraları ve pano malzemeleri", "alt_front": "Erencan Elektrik mağaza cephesi",
+        "alt_shelf": "Mağazamızdaki Siemens şalt malzemesi kutuları",
         "cta_h": "Malzeme listenizi gönderin, fiyatını çıkaralım",
         "cta_p": "Ürün, marka ve adetleri yazmanız yeterli. Firmalara toptan fiyat ve cari hesap açıyoruz.",
         "ids": ("hizmetler", "markalar", "referanslar", "hakkimizda", "sss", "iletisim"),
@@ -405,10 +406,10 @@ HOME = {
         "lead": "Since 2004 we have been selling switchgear, cables and panel components from our shop in Beylikdüzü, and carrying out electrical work for factories, commercial buildings and housing projects.",
         "services_h": "Our services",
         "services": {
-            "elektrik-malzemesi": ("Electrical supplies", "Switchgear, cables, wiring accessories and panel components in stock. Single items for anyone; wholesale pricing and trade accounts for companies."),
-            "pano-tasarim-montaj": ("Panel design and installation", "IEC-compliant industrial and building distribution panels. Manufacture starts once you approve the quotation."),
-            "elektrik-taahhut": ("Electrical contracting", "Low-voltage systems, interior wiring and site work for factories, commercial buildings and housing. Free site survey."),
-            "proje-muhendislik": ("Engineering and design", "Load calculations, project design and specification compliance. The team that designs the project also installs it."),
+            "elektrik-malzemesi": ("Electrical supplies", "A broad stock of switchgear, cables, lighting and panel components. Retail and wholesale, with dedicated pricing and trade accounts for corporate customers."),
+            "pano-tasarim-montaj": ("Panel design and installation", "Design, manufacture and on-site installation of IEC-compliant industrial and building distribution panels."),
+            "elektrik-taahhut": ("Electrical contracting", "Low-voltage systems, interior wiring and outdoor works for industrial, commercial and residential projects. Site surveys are free of charge."),
+            "proje-muhendislik": ("Engineering and design", "Load calculations, electrical design and specification compliance. The team that designs the project also delivers it on site."),
         },
         "band": "Switchgear, cables and panel components on our shelves, from a single breaker to a full project order.",
         "figures": [("2004", "founded in Beylikdüzü"), ("30+", "brands in stock"), ("Türkiye", "nationwide shipping")],
@@ -418,6 +419,7 @@ HOME = {
         "about": ["Erencan Elektrik was founded in Beylikdüzü, Istanbul, in 2004. With a team experienced in industrial electrical systems and project design, we have served private and corporate customers in many regions of Türkiye.",
                   "We install low-voltage systems, panels, interior wiring and outdoor electrical works using standard-compliant materials. Because the materials come from our own stock, we can run a project from start to finish as a single contractor."],
         "alt_cables": "Cable reels and panel components in stock", "alt_front": "Erencan Elektrik shop front",
+        "alt_shelf": "Siemens switchgear boxes on our shop shelves",
         "cta_h": "Send us your material list for a price",
         "cta_p": "Just list the products, brands and quantities. Companies get wholesale pricing and trade accounts.",
         "ids": ("services", "brands", "clients", "about", "faq", "contact"),
@@ -475,20 +477,21 @@ def business_ld(lang):
     return d
 
 
+FEEDER = ('<svg class="feeder" viewBox="0 0 40 84" width="40" height="84" aria-hidden="true">'
+          '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+          '<path d="M20 0v26"/><circle cx="20" cy="28" r="2.4" fill="currentColor"/>'
+          '<path d="M20 30L31 50"/><path d="M15 25l10 6M25 25l-10 6" stroke-width="1.6"/>'
+          '<circle cx="20" cy="54" r="2.4" fill="currentColor"/><path d="M20 56v18"/>'
+          '<path d="M13 72l7 10 7-10z" fill="currentColor"/></g></svg>')
+
+
 def home(lang):
     t, h = T[lang], HOME[lang]
     path = t["home"]
     sid = dict(zip(("services", "brands", "clients", "about", "faq", "contact"), h["ids"]))
-    cards = "\n".join(f'''        <li>
-          <a href="{service_path(lang, s)}">
-            {icon(s)}
-            <h3>{h["services"][s][0]}</h3>
-            <p>{h["services"][s][1]}</p>
-            <span class="more">{t["more"]}</span>
-          </a>
-        </li>''' for s in SERVICE_ORDER)
-    figs = "".join(f"<li><strong>{a.replace('{n}', str(len(LISTS['markalar'])))}</strong><span>{b}</span></li>"
-                   for a, b in h["figures"])
+    feeders = "\n".join(f'''        <li>{FEEDER}<h3><a href="{service_path(lang, s)}">{h["services"][s][0]}</a></h3><p>{h["services"][s][1]}</p><a class="go" href="{service_path(lang, s)}" tabindex="-1" aria-hidden="true">{t["more"]}</a></li>'''
+                        for s in SERVICE_ORDER)
+    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["facts"])
     about = "".join(f"<p>{x}</p>" for x in h["about"])
     lds = [business_ld(lang), faq_ld(h["faq"]),
            {"@context": "https://schema.org", "@type": "WebSite", "name": "Erencan Elektrik", "url": f"{SITE}{path}",
@@ -496,39 +499,29 @@ def home(lang):
     body = f'''<body>
 {header(lang, path)}
 <main id="icerik">
-  <section class="hero1">
-    <picture class="hero1-photo">
+  <section class="ha">
+    <picture>
       <source media="(max-width: 900px)" srcset="/assets/vitrin-760.webp?v={V} 760w, /assets/vitrin-900.webp?v={V} 900w" sizes="100vw">
       <img src="/assets/vitrin.webp?v={V}" width="1536" height="1044" alt="{t["store_alt"]}" fetchpriority="high">
     </picture>
-    <div class="wrap hero1-inner">
-      <p class="hero1-kicker">{h["kicker"]}</p>
+    <div class="wrap">
+      <p class="ha-k">{h["kicker"]}</p>
       <h1 class="type-h1">{h["h1"]}</h1>
       <p class="lead">{h["lead"]}</p>
       <div class="actions">
         <a class="btn btn-light" href="{t["quote"]}">{t["ask_quote"]}</a>
         <a class="btn btn-ghost" href="{WA}" rel="noopener">{t["wa"]}</a>
       </div>
+      <dl class="ha-facts" aria-label="{t["facts_label"]}">{facts}</dl>
     </div>
   </section>
-  <div class="facts-wrap">
-    <div class="wrap">{plate(lang)}</div>
-  </div>
 
-  <section class="block" id="{sid["services"]}">
+  <section class="block dark" id="{sid["services"]}">
     <div class="wrap">
       <h2>{h["services_h"]}</h2>
-      <ul class="cards">
-{cards}
+      <ul class="bus">
+{feeders}
       </ul>
-    </div>
-  </section>
-
-  <section class="photo-band">
-    <img src="/assets/hakkimizda2.webp?v={V}" srcset="/assets/hakkimizda2-480.webp?v={V} 480w, /assets/hakkimizda2.webp?v={V} 900w" sizes="(max-width: 900px) 60vw, 100vw" width="900" height="1200" alt="" loading="lazy" decoding="async">
-    <div class="wrap photo-band-inner">
-      <p class="big">{h["band"]}</p>
-      <ul class="figures">{figs}</ul>
     </div>
   </section>
 
@@ -547,22 +540,19 @@ def home(lang):
     </div>
   </section>
 
-  <section class="block about-block" id="{sid["about"]}">
-    <div class="wrap about1">
-      <div class="about1-photos">
-        <img src="/assets/hakkimizda3.webp?v={V}" srcset="/assets/hakkimizda3-480.webp?v={V} 480w, /assets/hakkimizda3.webp?v={V} 900w" sizes="(max-width: 900px) 46vw, 290px" width="900" height="1200" alt="{h["alt_cables"]}" loading="lazy" decoding="async">
-        <img src="/assets/hakkimizda1.webp?v={V}" srcset="/assets/hakkimizda1-480.webp?v={V} 480w, /assets/hakkimizda1.webp?v={V} 900w" sizes="(max-width: 900px) 46vw, 290px" width="900" height="1200" alt="{h["alt_front"]}" loading="lazy" decoding="async">
-      </div>
-      <div class="about-text">
-        <h2>{h["about_h"]}</h2>
-        {about}
+  <section class="split" id="{sid["about"]}">
+    <img class="about-photo" src="/assets/hakkimizda2.webp?v={V}" srcset="/assets/hakkimizda2-480.webp?v={V} 480w, /assets/hakkimizda2.webp?v={V} 900w" sizes="(max-width: 900px) 100vw, 50vw" width="900" height="1200" alt="{h["alt_shelf"]}" loading="lazy" decoding="async">
+    <div class="txt">
+      <h2>{h["about_h"]}</h2>
+      {about}
+      <div class="actions">
+        <a class="btn btn-light" href="{t["quote"]}">{t["ask_quote"]}</a>
+        <a class="btn btn-ghost" href="{WA}" rel="noopener">{t["wa"]}</a>
       </div>
     </div>
   </section>
 
-{cta(lang, h["cta_h"], h["cta_p"])}
-
-{bilgi_home_section() if lang == "tr" else ""}  <section class="block" id="{sid["faq"]}">
+  <section class="block" id="{sid["faq"]}">
     <div class="wrap faq-grid">
       <div class="faq-head">
         <h2>{t["faq_h"]}</h2>
