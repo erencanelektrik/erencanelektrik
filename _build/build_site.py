@@ -29,7 +29,7 @@ ADDR_LINE1 = "Beylikdüzü OSB Mah., Birlik Sanayi Sitesi"
 ADDR_LINE2 = "2. Cad. No:1/1 D:4, 34524 Beylikdüzü / İstanbul"
 MAPS = "https://maps.app.goo.gl/eDhi7KrXCUre3yDB6"
 # Apple Haritalar: işletme adıyla arama (Apple kaydı onaylanınca auid'li yer bağlantısıyla değiştirilebilir)
-APPLE_MAPS = "https://maps.apple.com/?q=Erencan%20Elektrik%20Beylikd%C3%BCz%C3%BC"
+APPLE_MAPS = "https://maps.apple.com/place?auid=13437184347491237431"
 REVIEW = "https://g.page/r/CSnbCvFlFnZ-EBM/review"
 MAP_EMBED = ("https://maps.google.com/maps?q=Erencan+Elektrik,+Birlik+Sanayi+Sitesi,"
              "+Beylikd%C3%BCz%C3%BC,+%C4%B0stanbul&z=16&output=embed")
