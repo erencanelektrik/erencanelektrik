@@ -205,4 +205,99 @@ YAZILAR = [
     "service": "proje-muhendislik",
     "cta": "Elektrik tesisatı ve proje işleriniz için bize ulaşın.",
   },
+  {
+    "slug": "kuslar-neden-carpilmaz",
+    "title": "Kuşlar Yüksek Gerilim Hattında Neden Çarpılmaz?",
+    "nav": "Kuşlar neden çarpılmaz?",
+    "desc": "Kuşlar çıplak yüksek gerilim teline konduğunda neden çarpılmaz? Akımın gerilim farkı olan yolu seçmesi, iki ayak arasındaki milivoltlar ve tehlikeli durumlar.",
+    "date": "2026-12-18",
+    "img": "kuslar-carpilmaz",
+    "img_alt": "Kuşlar yüksek gerilim hattına konduğunda neden çarpılmaz: iki ayağı arasındaki fark yaklaşık 0 V",
+    "lead": "Yüksek gerilim hatlarına konan kuşlar çarpılmaz, çünkü iki ayağı da aynı iletkenin üzerindedir ve ayakları arasındaki gerilim farkı neredeyse sıfırdır. Akım, gerilim farkı olan yolu izler; kuşun vücudunda böyle bir fark olmadığı için akım iletkende yoluna devam eder.",
+    "body": """
+<h2>Akım, gerilim farkı olan yolu seçer</h2>
+<p>Elektrik akımının bir cisimden geçmesi için o cismin iki ucu arasında gerilim farkı olması gerekir. Hattaki gerilim çok yüksek olsa da önemli olan, kuşun iki ayağı arasındaki farktır.</p>
+<p>Küçük bir hesap: havai hatlarda kullanılan bir alüminyum iletkenin direnci kabaca kilometre başına 0,1 ohm civarındadır. Kuşun ayakları arasında 5 santimetre olduğunu ve hattan 400 amper geçtiğini düşünelim:</p>
+<div class="table-wrap">
+<table class="data">
+  <thead><tr><th>Büyüklük</th><th>Değer</th></tr></thead>
+  <tbody>
+    <tr><td>İki ayak arasındaki iletken direnci</td><td>0,1 Ω/km × 0,00005 km = 0,000005 Ω</td></tr>
+    <tr><td>İki ayak arasındaki gerilim farkı</td><td>400 A × 0,000005 Ω = 0,002 V (2 milivolt)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Hat kaç kilovolt olursa olsun, kuşun ayakları arasında kalan fark birkaç milivolttur. Bu fark kuşun vücudundan anlamlı bir akım geçirmeye yetmez; akım, direnci çok daha düşük olan iletkenin içinden akmaya devam eder.</p>
+
+<h2>Tel çıplak olsa bile</h2>
+<p>Şehirlerarası havai hatlardaki iletkenler çoğu zaman yalıtımsızdır. Yalıtımı tellerin arasındaki hava ve direklerdeki izolatörler sağlar. Kuşu koruyan şey telin kaplaması değil, yukarıdaki fiziktir.</p>
+
+<h2>Kuş ne zaman çarpılır?</h2>
+<ul class="ticks">
+  <li><strong>İki farklı tele aynı anda değerse:</strong> Kanatlarını açan büyük bir kuş iki faz iletkenine birden dokunursa devre kuşun üzerinden tamamlanır.</li>
+  <li><strong>Tel ile direğe aynı anda değerse:</strong> Topraklı bir direk ya da konsol ile gerilimli tel arasında köprü olmak da aynı sonucu doğurur.</li>
+</ul>
+<p>Bu yüzden bazı hatlarda iletkenlerin ve izolatörlerin üzerine koruma kapakları takılır, kuşların güvenle konabileceği tünekler yapılır.</p>
+
+<h2>Aynı kural insanlar için de geçerli</h2>
+<p>İnsan vücudu da tıpkı kuşunki gibi, iki noktası arasında gerilim farkı oluştuğunda akım geçirir. Yerde duran bir insan gerilimli bir iletkene dokunduğunda ayakları toprakla temas ettiği için akım vücudun üzerinden toprağa akar. Evdeki <a href="/bilgi/kacak-akim-rolesi-test-butonu/">kaçak akım rölesi</a> tam da bu durumu algılayıp devreyi keser.</p>
+<p>Enerji hatlarına asla yaklaşmayın. Uçurtma, olta, uzun merdiven ya da metal çubuk gibi cisimlerle hatların yakınında çalışmayın; yüksek gerilimde ark, tele dokunmadan da oluşabilir.</p>
+""",
+    "faq": [
+      ("Kuşlar elektrik telinde neden çarpılmaz?", "İki ayağı da aynı iletkenin üzerinde olduğu için ayakları arasındaki gerilim farkı birkaç milivolttur. Gerilim farkı olmadığından akım kuşun vücuduna sapmaz, iletkende yoluna devam eder."),
+      ("Kuşlar hangi durumda çarpılır?", "Kanatları veya vücuduyla iki farklı faz iletkenine ya da gerilimli tel ile topraklı direğe aynı anda dokunduğunda devre kuşun üzerinden tamamlanır ve çarpılır."),
+      ("İnsan tek tele asılırsa çarpılır mı?", "Toprakla ya da başka bir iletkenle teması varsa çarpılır. Yüksek gerilimde ark dokunmadan da oluşabildiği için enerji hatlarına hiçbir koşulda yaklaşılmamalıdır."),
+    ],
+    "service": "elektrik-taahhut",
+    "cta": "Güvenli elektrik tesisatı için bize ulaşın.",
+  },
+  {
+    "slug": "dunyada-kac-cesit-priz-var",
+    "title": "Dünyada Kaç Çeşit Priz Var? Türkiye'de Hangisi Kullanılıyor?",
+    "nav": "Dünyada kaç çeşit priz var?",
+    "desc": "Dünyada A'dan O'ya 15 fiş-priz tipi var. Türkiye'de kullanılan Schuko (F) ve Europlug (C), 230 V 50 Hz şebeke ve yurt dışında adaptör ile gerilim farkı.",
+    "date": "2026-12-18",
+    "img": "priz-cesitleri",
+    "img_alt": "Dünyada 15 farklı fiş ve priz tipi var, A'dan O'ya harflerle adlandırılıyor",
+    "lead": "Dünyada 15 farklı fiş ve priz tipi kullanılıyor; bunlar A'dan O'ya harflerle adlandırılıyor. Türkiye'de topraklı Schuko (F tipi) priz ve ona takılabilen topraksız Europlug (C tipi) fiş kullanılıyor; şebeke 230 V ve 50 Hz.",
+    "body": """
+<h2>En yaygın fiş ve priz tipleri</h2>
+<div class="table-wrap">
+<table class="data">
+  <thead><tr><th>Tip</th><th>Görünüş</th><th>Nerelerde kullanılıyor</th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td>İki yassı pim, topraksız</td><td>ABD, Kanada, Japonya</td></tr>
+    <tr><td>B</td><td>İki yassı pim ve yuvarlak toprak pimi</td><td>ABD, Kanada</td></tr>
+    <tr><td>C (Europlug)</td><td>İki yuvarlak pim, topraksız</td><td>Türkiye ve Avrupa'nın büyük bölümü</td></tr>
+    <tr><td>F (Schuko)</td><td>İki yuvarlak pim, yanlarda topraklama kontakları</td><td>Türkiye, Almanya ve Avrupa'nın büyük bölümü</td></tr>
+    <tr><td>G</td><td>Üç dikdörtgen pim, sigortalı fiş</td><td>İngiltere, İrlanda</td></tr>
+    <tr><td>I</td><td>Açılı iki yassı pim ve toprak pimi</td><td>Avustralya, Çin</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Türkiye'de hangisi kullanılıyor?</h2>
+<ul class="ticks">
+  <li><strong>Schuko (F tipi):</strong> İki yuvarlak pimi ve yanlarda topraklama kontakları var. Evlerde ve iş yerlerinde kullanılan topraklı prizler bu tiptir.</li>
+  <li><strong>Europlug (C tipi):</strong> Topraksız, iki pimli ince fiş. Şarj adaptörü gibi küçük cihazlarda kullanılır ve F tipi prize de takılabilir.</li>
+  <li><strong>230 V, 50 Hz:</strong> Avrupa'nın büyük bölümüyle aynı şebeke değerleri. 50 Hz'in ne anlama geldiğini <a href="/bilgi/50-hz-alternatif-akim-dogru-akim/">ayrı bir yazıda</a> anlattık.</li>
+</ul>
+
+<h2>Yurt dışına giderken dikkat</h2>
+<ul class="ticks">
+  <li><strong>Farklı priz:</strong> İngiltere G tipi, ABD A ve B tipi priz kullanıyor. Cihazınızı takabilmek için bir adaptör gerekir.</li>
+  <li><strong>Farklı gerilim:</strong> Bazı ülkelerde şebeke 100–127 V. Adaptör yalnızca fişin şeklini uydurur, gerilimi değiştirmez. Cihazınızın etiketinde "100–240 V" yazıyorsa her yerde çalışır; yalnızca 230 V yazıyorsa düşük gerilimli ülkelerde düzgün çalışmayabilir. Tersine, 110–120 V için yapılmış bir cihazı Türkiye'de doğrudan prize takmak cihaza zarar verir.</li>
+</ul>
+
+<h2>Evde topraklı priz neden önemli?</h2>
+<p>Schuko prizin yanlardaki topraklama kontakları, metal gövdeli bir cihazda kaçak oluştuğunda akımı toprağa ileterek kaçak akım rölesinin devreyi kesmesini sağlar. Topraklaması yapılmamış ya da eski tip topraksız prizler bu korumayı sağlamaz. Viko ve Schneider Electric'in topraklı priz serileri <a href="/elektrik-malzemesi/">mağazamızda</a> stokta; prizlerin topraklamasını kontrol ettirmek ve tesisatı yenilemek için de bize ulaşabilirsiniz.</p>
+""",
+    "faq": [
+      ("Dünyada kaç çeşit priz var?", "Uluslararası sınıflandırmada A'dan O'ya harflerle adlandırılan 15 farklı fiş-priz tipi bulunuyor."),
+      ("Türkiye'de hangi priz tipi kullanılıyor?", "Türkiye'de topraklı Schuko (F tipi) priz kullanılıyor. Topraksız Europlug (C tipi) fişler de bu prizlere takılabiliyor. Şebeke 230 V ve 50 Hz."),
+      ("Yurt dışında adaptör yeterli mi?", "Adaptör yalnızca fişin şeklini uydurur. Cihazın etiketinde 100–240 V yazıyorsa adaptör yeterlidir; yalnızca 230 V yazıyorsa 100–127 V kullanılan ülkelerde gerilim dönüştürücü gerekebilir."),
+    ],
+    "service": "elektrik-malzemesi",
+    "cta": "Topraklı ve güvenli priz tesisatı için bize ulaşın.",
+  },
 ]
