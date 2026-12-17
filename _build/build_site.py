@@ -374,7 +374,8 @@ HOME = {
             "proje-muhendislik": ("Proje ve mühendislik", "Yük hesapları, elektrik projelendirme ve teknik şartnameye uygunluk. Projeyi hazırlayan ekip uygulamayı da yürütür."),
         },
         "band": "Şalt, kablo ve pano malzemesi raflarımızda. Tek sigortadan proje siparişine kadar.",
-        "figures": [("2004", "yılından beri Beylikdüzü'nde"), ("30+", "markanın ürünleri stokta"), ("Türkiye", "geneline malzeme gönderimi")],
+        "figures": [("22 yıl", "2004'ten bu yana"), ("4.500+", "tamamlanan proje"), ("1.000+", "müşteri"), ("30+", "markanın ürünleri stokta")],
+        "figures_label": "Rakamlarla Erencan Elektrik",
         "brands_h": "Satışını yaptığımız markalar", "brands_note": "Bu markaların ürünleri mağazamızda stokta.",
         "refs_h": "Çalıştığımız firmalardan bazıları", "brands_label": "Satışını yaptığımız markalar", "refs_label": "Referans firmalar",
         "about_h": "Hakkımızda",
@@ -412,7 +413,8 @@ HOME = {
             "proje-muhendislik": ("Engineering and design", "Load calculations, electrical design and specification compliance. The team that designs the project also delivers it on site."),
         },
         "band": "Switchgear, cables and panel components on our shelves, from a single breaker to a full project order.",
-        "figures": [("2004", "founded in Beylikdüzü"), ("30+", "brands in stock"), ("Türkiye", "nationwide shipping")],
+        "figures": [("22 years", "since 2004"), ("4,500+", "completed projects"), ("1,000+", "customers"), ("30+", "brands in stock")],
+        "figures_label": "Erencan Elektrik in numbers",
         "brands_h": "Brands we sell", "brands_note": "Products from these brands are in stock at our shop.",
         "refs_h": "Some of the companies we work with", "brands_label": "Brands we sell", "refs_label": "Client companies",
         "about_h": "About us",
@@ -493,6 +495,7 @@ def home(lang):
                         for s in SERVICE_ORDER)
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["facts"])
     about = "".join(f"<p>{x}</p>" for x in h["about"])
+    figs = "".join(f"<div><dt>{v}</dt><dd>{k}</dd></div>" for k, v in h["figures"])
     lds = [business_ld(lang), faq_ld(h["faq"]),
            {"@context": "https://schema.org", "@type": "WebSite", "name": "Erencan Elektrik", "url": f"{SITE}{path}",
             "inLanguage": lang, "publisher": {"@id": f"{SITE}/#isletme"}}]
@@ -545,6 +548,7 @@ def home(lang):
     <div class="txt">
       <h2>{h["about_h"]}</h2>
       {about}
+      <dl class="nums" aria-label="{h["figures_label"]}">{figs}</dl>
       <div class="actions">
         <a class="btn btn-light" href="{t["quote"]}">{t["ask_quote"]}</a>
         <a class="btn btn-ghost" href="{WA}" rel="noopener">{t["wa"]}</a>

@@ -1,6 +1,6 @@
 # Erencan Elektrik
 
-> Erencan Elektrik İnşaat Taahhüt San. ve Tic. Ltd. Şti., 2004'ten beri İstanbul Beylikdüzü'nde faaliyet gösteren elektrik malzemesi satıcısı (perakende ve toptan) ve elektrik taahhüt firmasıdır. İstanbul geneline hizmet verir.
+> Erencan Elektrik İnşaat Taahhüt San. ve Tic. Ltd. Şti., 2004'ten beri İstanbul Beylikdüzü'nde faaliyet gösteren elektrik malzemesi satıcısı (perakende ve toptan) ve elektrik taahhüt firmasıdır. İstanbul geneline hizmet verir. 22 yılda 4.500'ü aşkın projeyi tamamlamış, 1.000'i aşkın müşteriye hizmet vermiştir.
 
 ## Hizmetler
 - Elektrik taahhüdü: endüstriyel tesis, ticari yapı ve konut projelerinde elektrik altyapısı ve saha uygulamaları
@@ -48,7 +48,7 @@ Siemens, Schneider Electric, Entes Elektronik, Viko by Panasonic, Emas, Öznur K
 - [Dünyada Kaç Çeşit Priz Var? Türkiye'de Hangisi Kullanılıyor?](https://erencanelektrik.com/bilgi/dunyada-kac-cesit-priz-var/): Dünyada A'dan O'ya 15 fiş-priz tipi var. Türkiye'de kullanılan Schuko (F) ve Europlug (C), 230 V 50 Hz şebeke ve yurt dışında adaptör ile gerilim farkı.
 
 ## English
-Erencan Elektrik (Erencan Elektrik İnşaat Taahhüt San. ve Tic. Ltd. Şti.) is an electrical supplies shop (retail and wholesale) and electrical contractor in Beylikdüzü, Istanbul, Türkiye, founded in 2004. It sells switchgear, cables, wiring accessories, panel components, relays, lighting and measuring instruments from brands including Siemens, Schneider Electric, Legrand, Viko, Entes, Emas, Omron, Finder, Philips and Nexans; builds and installs IEC-compliant distribution panels; and carries out electrical contracting and design for factories, commercial buildings and housing. It ships materials anywhere in Türkiye, offers trade pricing and accounts to companies, and the site survey for contracting work is free. Open Monday–Saturday 08:00–19:00. Phone/WhatsApp +90 532 586 18 60, email erencanelektrik@gmail.com.
+Erencan Elektrik (Erencan Elektrik İnşaat Taahhüt San. ve Tic. Ltd. Şti.) is an electrical supplies shop (retail and wholesale) and electrical contractor in Beylikdüzü, Istanbul, Türkiye, founded in 2004. In 22 years it has completed more than 4,500 projects for more than 1,000 customers. It sells switchgear, cables, wiring accessories, panel components, relays, lighting and measuring instruments from brands including Siemens, Schneider Electric, Legrand, Viko, Entes, Emas, Omron, Finder, Philips and Nexans; builds and installs IEC-compliant distribution panels; and carries out electrical contracting and design for factories, commercial buildings and housing. It ships materials anywhere in Türkiye, offers trade pricing and accounts to companies, and the site survey for contracting work is free. Open Monday–Saturday 08:00–19:00. Phone/WhatsApp +90 532 586 18 60, email erencanelektrik@gmail.com.
 
 - [Home (English)](https://erencanelektrik.com/en/)
 - [Electrical Supplies](https://erencanelektrik.com/en/electrical-supplies/)
